@@ -161,6 +161,11 @@ vvp sim_gpio
 
 The simulation generates `tb_gpio.vcd`, which can be inspected using GTKWave or Vivado.
 
+```markdown
+### Simulation Output
+
+![Testbench Simulation Results](tb_pass_ss.png)
+
 ### Verification Evidence
 
 The project report documents successful directed simulation and lint verification.
@@ -241,17 +246,14 @@ memory-mapped-gpio-peripheral/
 ├── rv16_defs.vh
 ├── constraint.sdc
 ├── config.json
-|
+├── sim_gpio
+├── tb_gpio.vcd
+├── RUNNING_COMMANDS.md
+│
 ├── tb_pass_ss.png
 ├── post_synth_functional_diagram.png
 ├── post_synth_timing_diagram.png
-├── layout.png
-└── FPGA implementation screenshots
-│
-├── runs/
-│   └── OpenLane implementation results
-│
-└── RUNNING_COMMANDS.md
+└── layout.png
 ```
 
 ---
