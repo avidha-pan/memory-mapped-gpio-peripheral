@@ -174,6 +174,10 @@ The project report documents successful directed simulation and lint verificatio
 
 The design was taken through the OpenLane 2 ASIC implementation flow.
 
+### ASIC Layout
+
+![ASIC Layout](layout.png)
+
 ### Implementation Specifications
 
 | Parameter | Value |
@@ -216,7 +220,14 @@ The project report also includes FPGA synthesis and implementation results using
 - LUT utilization: 123 (0.05%).
 - Flip-flop utilization: 235 (0.05%).
 - Timing analysis completed with no failing setup or hold endpoints.
+  
+### Post-Synthesis Functional Diagram
 
+![Post Synthesis Functional Diagram](post_synth_functional_diagram.png)
+
+### Post-Synthesis Timing Diagram
+
+![Post Synthesis Timing Diagram](post_synth_timing_diagram.png)
 ---
 
 ## Repository Structure
