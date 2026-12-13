@@ -161,11 +161,10 @@ vvp sim_gpio
 
 The simulation generates `tb_gpio.vcd`, which can be inspected using GTKWave or Vivado.
 
-```markdown
 ### Simulation Output
 
 ![Testbench Simulation Results](tb_pass_ss.png)
-```
+
 ### Verification Evidence
 
 The project report documents successful directed simulation and lint verification.
