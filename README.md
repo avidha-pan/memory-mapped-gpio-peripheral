@@ -230,8 +230,7 @@ memory-mapped-gpio-peripheral/
 ├── rv16_defs.vh
 ├── constraint.sdc
 ├── config.json
-│
-├── readme/
+|
 │   ├── tb_pass_ss.png
 │   ├── post_synth_functional_diagram.png
 │   ├── post_synth_timing_diagram.png
