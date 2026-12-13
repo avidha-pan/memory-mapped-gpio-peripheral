@@ -1,0 +1,12 @@
+{
+  "DESIGN_NAME": "gpio",
+  "VERILOG_FILES": ["dir::gpio.v"],
+  "VERILOG_INCLUDE_DIRS": ["dir::."],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "PNR_SDC_FILE": "dir::constraint.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraint.sdc",
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 45
+}

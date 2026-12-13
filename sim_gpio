@@ -1,0 +1,5511 @@
+#! /usr/bin/vvp
+:ivl_version "11.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x59c073b3cec0 .scope module, "tb_gpio" "tb_gpio" 2 3;
+ .timescale -9 -12;
+P_0x59c073a03270 .param/l "DEB_CYC" 1 2 5, +C4<00000000000000000000000000000100>;
+P_0x59c073a032b0 .param/l "REF_CYC" 1 2 6, +C4<00000000000000000000000000000100>;
+L_0x59c073aecc30 .functor OR 1, v0x59c073ba0200_0, v0x59c073b9fce0_0, C4<0>, C4<0>;
+v0x59c073b9eea0_0 .var "addr", 15 0;
+v0x59c073b9efd0_0 .net "an", 3 0, v0x59c073b99000_0;  1 drivers
+v0x59c073b9f090_0 .var "be", 1 0;
+v0x59c073b9f1b0_0 .var "btn", 4 0;
+v0x59c073b9f250_0 .net "bus_error_count", 31 0, v0x59c073b9c3d0_0;  1 drivers
+v0x59c073b9f340_0 .net "checker_rst", 0 0, L_0x59c073aecc30;  1 drivers
+v0x59c073b9f410_0 .var "clk", 0 0;
+v0x59c073b9f500_0 .var/i "cyc", 31 0;
+v0x59c073b9f5a0_0 .net "dp", 0 0, v0x59c073b99f40_0;  1 drivers
+v0x59c073b9f640_0 .var/i "fail_cnt", 31 0;
+v0x59c073b9f700_0 .net "irq", 0 0, L_0x59c073bb2090;  1 drivers
+v0x59c073b9f7d0_0 .var/i "k", 31 0;
+v0x59c073b9f890_0 .net "led", 15 0, v0x59c073b9a0c0_0;  1 drivers
+v0x59c073b9f980_0 .var "n0", 3 0;
+v0x59c073b9fa40_0 .var "n1", 3 0;
+v0x59c073b9fb20_0 .var "n2", 3 0;
+v0x59c073b9fc00_0 .var "n3", 3 0;
+v0x59c073b9fce0_0 .var "negative_bus_test", 0 0;
+v0x59c073b9fda0_0 .var/i "pass_cnt", 31 0;
+v0x59c073b9fe80_0 .var "rd", 15 0;
+v0x59c073b9ff60_0 .net "rdata", 15 0, v0x59c073b9a1a0_0;  1 drivers
+v0x59c073ba0020_0 .net "ready", 0 0, L_0x59c073ae6d90;  1 drivers
+v0x59c073ba0110_0 .var "req", 0 0;
+v0x59c073ba0200_0 .var "rst", 0 0;
+v0x59c073ba02a0_0 .net "seg", 6 0, v0x59c073b9a680_0;  1 drivers
+v0x59c073ba0340_0 .var "sw", 15 0;
+v0x59c073ba03e0_0 .var "wdata", 15 0;
+v0x59c073ba04d0_0 .var "we", 0 0;
+S_0x59c073b00800 .scope task, "bus_read" "bus_read" 2 194, 2 194 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073af2400_0 .var "t_addr", 15 0;
+v0x59c073ae89d0_0 .var "t_rdata", 15 0;
+E_0x59c073a71700 .event posedge, v0x59c073b99a80_0;
+E_0x59c073a8c4d0 .event negedge, v0x59c073b99a80_0;
+TD_tb_gpio.bus_read ;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %load/vec4 v0x59c073af2400_0;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %load/vec4 v0x59c073af2400_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0 T_0.0, 8;
+    %pushi/vec4 2, 0, 2;
+    %jmp/1 T_0.1, 8;
+T_0.0 ; End of true expr.
+    %pushi/vec4 3, 0, 2;
+    %jmp/0 T_0.1, 8;
+ ; End of false expr.
+    %blend;
+T_0.1;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 25205, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1935635045, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1633967986, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700881529, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073ba0020_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %load/vec4 v0x59c073b9ff60_0;
+    %store/vec4 v0x59c073ae89d0_0, 0, 16;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %end;
+S_0x59c073b94c50 .scope task, "bus_write" "bus_write" 2 171, 2 171 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073aee650_0 .var "t_addr", 15 0;
+v0x59c073aee870_0 .var "t_be", 1 0;
+v0x59c073ae7010_0 .var "t_data", 15 0;
+TD_tb_gpio.bus_write ;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %load/vec4 v0x59c073aee650_0;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %load/vec4 v0x59c073ae7010_0;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %load/vec4 v0x59c073aee870_0;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452595, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601663593, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952800626, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700881529, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073ba0020_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %end;
+S_0x59c073b94ef0 .scope task, "check1" "check1" 2 135, 2 135 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073ae8a70_0 .var "exp", 0 0;
+v0x59c073b78230_0 .var "got", 0 0;
+v0x59c073b95110_0 .var "label", 255 0;
+TD_tb_gpio.check1 ;
+    %load/vec4 v0x59c073b78230_0;
+    %load/vec4 v0x59c073ae8a70_0;
+    %cmp/e;
+    %jmp/0xz  T_2.2, 6;
+    %load/vec4 v0x59c073b9fda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %jmp T_2.3;
+T_2.2 ;
+    %vpi_call 2 143 "$display", "FAIL [%0s] @%0t: got=%b, exp=%b", v0x59c073b95110_0, $time, v0x59c073b78230_0, v0x59c073ae8a70_0 {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_2.3 ;
+    %end;
+S_0x59c073b951d0 .scope task, "check16" "check16" 2 93, 2 93 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073b953b0_0 .var "exp", 15 0;
+v0x59c073b954b0_0 .var "got", 15 0;
+v0x59c073b95590_0 .var "label", 255 0;
+TD_tb_gpio.check16 ;
+    %load/vec4 v0x59c073b954b0_0;
+    %load/vec4 v0x59c073b953b0_0;
+    %cmp/e;
+    %jmp/0xz  T_3.4, 6;
+    %load/vec4 v0x59c073b9fda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %jmp T_3.5;
+T_3.4 ;
+    %vpi_call 2 101 "$display", "FAIL [%0s] @%0t: got=0x%04h, exp=0x%04h", v0x59c073b95590_0, $time, v0x59c073b954b0_0, v0x59c073b953b0_0 {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_3.5 ;
+    %end;
+S_0x59c073b95680 .scope task, "check4" "check4" 2 121, 2 121 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073b958b0_0 .var "exp", 3 0;
+v0x59c073b959b0_0 .var "got", 3 0;
+v0x59c073b95a90_0 .var "label", 255 0;
+TD_tb_gpio.check4 ;
+    %load/vec4 v0x59c073b959b0_0;
+    %load/vec4 v0x59c073b958b0_0;
+    %cmp/e;
+    %jmp/0xz  T_4.6, 6;
+    %load/vec4 v0x59c073b9fda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %jmp T_4.7;
+T_4.6 ;
+    %vpi_call 2 129 "$display", "FAIL [%0s] @%0t: got=%4b, exp=%4b", v0x59c073b95a90_0, $time, v0x59c073b959b0_0, v0x59c073b958b0_0 {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_4.7 ;
+    %end;
+S_0x59c073b95b50 .scope task, "check7" "check7" 2 107, 2 107 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073b95d30_0 .var "exp", 6 0;
+v0x59c073b95e30_0 .var "got", 6 0;
+v0x59c073b95f10_0 .var "label", 255 0;
+TD_tb_gpio.check7 ;
+    %load/vec4 v0x59c073b95e30_0;
+    %load/vec4 v0x59c073b95d30_0;
+    %cmp/e;
+    %jmp/0xz  T_5.8, 6;
+    %load/vec4 v0x59c073b9fda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %jmp T_5.9;
+T_5.8 ;
+    %vpi_call 2 115 "$display", "FAIL [%0s] @%0t: got=%7b, exp=%7b", v0x59c073b95f10_0, $time, v0x59c073b95e30_0, v0x59c073b95d30_0 {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_5.9 ;
+    %end;
+S_0x59c073b96000 .scope task, "do_reset" "do_reset" 2 149, 2 149 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+TD_tb_gpio.do_reset ;
+    %wait E_0x59c073a8c4d0;
+    %load/vec4 v0x59c073ba0200_0;
+    %pushi/vec4 0, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9f250_0;
+    %pushi/vec4 0, 0, 32;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_6.10, 8;
+    %vpi_call 2 153 "$display", "FAIL [T22-6] bus_checker.error_count=%0d before reset @%0t", v0x59c073b9f250_0, $time {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_6.10 ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0200_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ba0340_0, 0, 16;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 2, 0, 32;
+T_6.12 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_6.13, 5;
+    %jmp/1 T_6.13, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_6.12;
+T_6.13 ;
+    %pop/vec4 1;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0200_0, 0, 1;
+    %delay 1000, 0;
+    %end;
+S_0x59c073b961e0 .scope module, "dut" "gpio" 2 35, 3 32 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /INPUT 1 "req";
+    .port_info 3 /INPUT 1 "we";
+    .port_info 4 /INPUT 16 "addr";
+    .port_info 5 /INPUT 16 "wdata";
+    .port_info 6 /INPUT 2 "be";
+    .port_info 7 /OUTPUT 16 "rdata";
+    .port_info 8 /OUTPUT 1 "ready";
+    .port_info 9 /INPUT 16 "sw";
+    .port_info 10 /INPUT 5 "btn";
+    .port_info 11 /OUTPUT 16 "led";
+    .port_info 12 /OUTPUT 7 "seg";
+    .port_info 13 /OUTPUT 1 "dp";
+    .port_info 14 /OUTPUT 4 "an";
+    .port_info 15 /OUTPUT 1 "irq";
+P_0x59c073b49e60 .param/l "DEBOUNCE_CYCLES" 0 3 33, +C4<00000000000000000000000000000100>;
+P_0x59c073b49ea0 .param/l "DEB_MAX" 1 3 137, C4<11>;
+P_0x59c073b49ee0 .param/l "DEB_MAX_FULL" 1 3 136, C4<00000000000000000000000000000011>;
+P_0x59c073b49f20 .param/l "DEB_ONE" 1 3 135, C4<01>;
+P_0x59c073b49f60 .param/l "DEB_ZERO" 1 3 134, C4<00>;
+P_0x59c073b49fa0 .param/l "REFRESH_CYCLES" 0 3 34, +C4<00000000000000000000000000000100>;
+P_0x59c073b49fe0 .param/l "REF_MAX" 1 3 207, C4<11>;
+P_0x59c073b4a020 .param/l "REF_MAX_FULL" 1 3 206, C4<00000000000000000000000000000011>;
+P_0x59c073b4a060 .param/l "REF_ONE" 1 3 205, C4<01>;
+P_0x59c073b4a0a0 .param/l "REF_ZERO" 1 3 204, C4<00>;
+P_0x59c073b4a0e0 .param/l "c_width" 1 3 132, +C4<00000000000000000000000000000010>;
+P_0x59c073b4a120 .param/l "ref_width" 1 3 202, +C4<00000000000000000000000000000010>;
+L_0x59c073aed260 .functor BUFZ 16, v0x59c073ba03e0_0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+L_0x59c073aee710 .functor BUFZ 2, v0x59c073b9f090_0, C4<00>, C4<00>, C4<00>;
+L_0x59c073ae6d90 .functor BUFZ 1, v0x59c073ba0110_0, C4<0>, C4<0>, C4<0>;
+L_0x59c073ae8960 .functor AND 1, v0x59c073ba0110_0, v0x59c073ba04d0_0, C4<1>, C4<1>;
+L_0x59c073b78120 .functor AND 1, L_0x59c073ae8960, L_0x59c073bb0ac0, C4<1>, C4<1>;
+L_0x59c073b7e680 .functor AND 1, v0x59c073ba0110_0, v0x59c073ba04d0_0, C4<1>, C4<1>;
+L_0x59c073bb0dd0 .functor AND 1, L_0x59c073b7e680, L_0x59c073bb0d30, C4<1>, C4<1>;
+L_0x59c073bb0ee0 .functor AND 1, v0x59c073ba0110_0, v0x59c073ba04d0_0, C4<1>, C4<1>;
+L_0x59c073bb1140 .functor AND 1, L_0x59c073bb0ee0, L_0x59c073bb0fa0, C4<1>, C4<1>;
+L_0x59c073bb1250 .functor AND 1, v0x59c073ba0110_0, v0x59c073ba04d0_0, C4<1>, C4<1>;
+L_0x59c073bb1410 .functor AND 1, L_0x59c073bb1250, L_0x59c073bb1320, C4<1>, C4<1>;
+L_0x59c073bb1520 .functor AND 1, v0x59c073ba0110_0, v0x59c073ba04d0_0, C4<1>, C4<1>;
+L_0x59c073bb1850 .functor AND 1, L_0x59c073bb1520, L_0x59c073bb1710, C4<1>, C4<1>;
+L_0x59c073bb1960 .functor NOT 5, v0x59c073b99380_0, C4<00000>, C4<00000>, C4<00000>;
+L_0x59c073bb16a0 .functor AND 5, v0x59c073b992a0_0, L_0x59c073bb1960, C4<11111>, C4<11111>;
+L_0x59c073bb1bf0 .functor AND 1, L_0x59c073bb1140, L_0x59c073bb1b00, C4<1>, C4<1>;
+L_0x59c073bb2020 .functor AND 5, v0x59c073b99460_0, v0x59c073b99540_0, C4<11111>, C4<11111>;
+v0x59c073b97a00_0 .net *"_ivl_15", 0 0, L_0x59c073ae8960;  1 drivers
+L_0x7383ad5b7060 .functor BUFT 1, C4<1000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x59c073b97ac0_0 .net/2u *"_ivl_16", 15 0, L_0x7383ad5b7060;  1 drivers
+v0x59c073b97ba0_0 .net *"_ivl_18", 0 0, L_0x59c073bb0ac0;  1 drivers
+v0x59c073b97c40_0 .net *"_ivl_23", 0 0, L_0x59c073b7e680;  1 drivers
+L_0x7383ad5b70a8 .functor BUFT 1, C4<1000000000001000>, C4<0>, C4<0>, C4<0>;
+v0x59c073b97d00_0 .net/2u *"_ivl_24", 15 0, L_0x7383ad5b70a8;  1 drivers
+v0x59c073b97e30_0 .net *"_ivl_26", 0 0, L_0x59c073bb0d30;  1 drivers
+v0x59c073b97ef0_0 .net *"_ivl_31", 0 0, L_0x59c073bb0ee0;  1 drivers
+L_0x7383ad5b70f0 .functor BUFT 1, C4<1000000000000110>, C4<0>, C4<0>, C4<0>;
+v0x59c073b97fb0_0 .net/2u *"_ivl_32", 15 0, L_0x7383ad5b70f0;  1 drivers
+v0x59c073b98090_0 .net *"_ivl_34", 0 0, L_0x59c073bb0fa0;  1 drivers
+v0x59c073b981e0_0 .net *"_ivl_39", 0 0, L_0x59c073bb1250;  1 drivers
+L_0x7383ad5b7138 .functor BUFT 1, C4<1000000000001010>, C4<0>, C4<0>, C4<0>;
+v0x59c073b982a0_0 .net/2u *"_ivl_40", 15 0, L_0x7383ad5b7138;  1 drivers
+v0x59c073b98380_0 .net *"_ivl_42", 0 0, L_0x59c073bb1320;  1 drivers
+v0x59c073b98440_0 .net *"_ivl_47", 0 0, L_0x59c073bb1520;  1 drivers
+L_0x7383ad5b7180 .functor BUFT 1, C4<1000000000001100>, C4<0>, C4<0>, C4<0>;
+v0x59c073b98500_0 .net/2u *"_ivl_48", 15 0, L_0x7383ad5b7180;  1 drivers
+v0x59c073b985e0_0 .net *"_ivl_50", 0 0, L_0x59c073bb1710;  1 drivers
+v0x59c073b986a0_0 .net *"_ivl_54", 4 0, L_0x59c073bb1960;  1 drivers
+v0x59c073b98780_0 .net *"_ivl_59", 0 0, L_0x59c073bb1b00;  1 drivers
+v0x59c073b98860_0 .net *"_ivl_61", 0 0, L_0x59c073bb1bf0;  1 drivers
+v0x59c073b98920_0 .net *"_ivl_63", 4 0, L_0x59c073bb1d90;  1 drivers
+L_0x7383ad5b71c8 .functor BUFT 1, C4<00000>, C4<0>, C4<0>, C4<0>;
+v0x59c073b98a00_0 .net/2u *"_ivl_64", 4 0, L_0x7383ad5b71c8;  1 drivers
+v0x59c073b98ae0_0 .net *"_ivl_68", 4 0, L_0x59c073bb2020;  1 drivers
+v0x59c073b98bc0_0 .net *"_ivl_7", 14 0, L_0x59c073ba06c0;  1 drivers
+L_0x7383ad5b7018 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x59c073b98ca0_0 .net/2u *"_ivl_8", 0 0, L_0x7383ad5b7018;  1 drivers
+v0x59c073b98d80_0 .net "_unused_addr0", 0 0, L_0x59c073ba0920;  1 drivers
+v0x59c073b98e40_0 .net "addr", 15 0, v0x59c073b9eea0_0;  1 drivers
+v0x59c073b98f20_0 .net "addr_aligned", 15 0, L_0x59c073ba0790;  1 drivers
+v0x59c073b99000_0 .var "an", 3 0;
+v0x59c073b990e0_0 .net "be", 1 0, v0x59c073b9f090_0;  1 drivers
+v0x59c073b991c0_0 .net "btn", 4 0, v0x59c073b9f1b0_0;  1 drivers
+v0x59c073b992a0_0 .var "btn_db", 4 0;
+v0x59c073b99380_0 .var "btn_db_prev", 4 0;
+v0x59c073b99460_0 .var "btn_edge", 4 0;
+v0x59c073b99540_0 .var "btn_ie", 4 0;
+v0x59c073b99620_0 .var "btn_s1", 4 0;
+v0x59c073b99700_0 .var "btn_s2", 4 0;
+v0x59c073b997e0_0 .net "bus_be", 1 0, L_0x59c073aee710;  1 drivers
+v0x59c073b998c0_0 .net "bus_wdata", 15 0, L_0x59c073aed260;  1 drivers
+v0x59c073b999a0_0 .net "clear_mask", 4 0, L_0x59c073bb1ee0;  1 drivers
+v0x59c073b99a80_0 .net "clk", 0 0, v0x59c073b9f410_0;  1 drivers
+v0x59c073b99b40_0 .var "cur_blank", 0 0;
+v0x59c073b99c00_0 .var "cur_dp", 0 0;
+v0x59c073b99cc0_0 .var "cur_nibble", 3 0;
+v0x59c073b99da0 .array "debounce_count", 4 0, 1 0;
+v0x59c073b99e60_0 .var "digit_sel", 1 0;
+v0x59c073b99f40_0 .var "dp", 0 0;
+v0x59c073b9a000_0 .net "irq", 0 0, L_0x59c073bb2090;  alias, 1 drivers
+v0x59c073b9a0c0_0 .var "led", 15 0;
+v0x59c073b9a1a0_0 .var "rdata", 15 0;
+v0x59c073b9a280_0 .net "ready", 0 0, L_0x59c073ae6d90;  alias, 1 drivers
+v0x59c073b9a340_0 .var "refresh_count", 1 0;
+v0x59c073b9a420_0 .net "req", 0 0, v0x59c073ba0110_0;  1 drivers
+v0x59c073b9a4e0_0 .net "rising_edges", 4 0, L_0x59c073bb16a0;  1 drivers
+v0x59c073b9a5c0_0 .net "rst", 0 0, v0x59c073ba0200_0;  1 drivers
+v0x59c073b9a680_0 .var "seg", 6 0;
+v0x59c073b9a760_0 .var "seg_ctrl", 15 0;
+v0x59c073b9a840_0 .var "seg_data", 15 0;
+v0x59c073b9a920_0 .var "seg_decoded", 6 0;
+v0x59c073b9aa00_0 .net "sw", 15 0, v0x59c073ba0340_0;  1 drivers
+v0x59c073b9aae0_0 .var "sw_s1", 15 0;
+v0x59c073b9abc0_0 .var "sw_s2", 15 0;
+v0x59c073b9aca0_0 .net "wdata", 15 0, v0x59c073ba03e0_0;  1 drivers
+v0x59c073b9ad80_0 .net "we", 0 0, v0x59c073ba04d0_0;  1 drivers
+v0x59c073b9ae40_0 .net "wr_btn_edge", 0 0, L_0x59c073bb1140;  1 drivers
+v0x59c073b9af00_0 .net "wr_btn_ie", 0 0, L_0x59c073bb0dd0;  1 drivers
+v0x59c073b9afc0_0 .net "wr_led", 0 0, L_0x59c073b78120;  1 drivers
+v0x59c073b9b080_0 .net "wr_seg_ctrl", 0 0, L_0x59c073bb1850;  1 drivers
+v0x59c073b9b140_0 .net "wr_seg_data", 0 0, L_0x59c073bb1410;  1 drivers
+E_0x59c073ada1e0 .event edge, v0x59c073b99cc0_0;
+E_0x59c073b7eb40 .event edge, v0x59c073b99e60_0, v0x59c073b9a840_0, v0x59c073b9a760_0;
+E_0x59c073b7eb80/0 .event edge, v0x59c073b98f20_0, v0x59c073b9a0c0_0, v0x59c073b9abc0_0, v0x59c073b992a0_0;
+E_0x59c073b7eb80/1 .event edge, v0x59c073b99460_0, v0x59c073b99540_0, v0x59c073b9a840_0, v0x59c073b9a760_0;
+E_0x59c073b7eb80 .event/or E_0x59c073b7eb80/0, E_0x59c073b7eb80/1;
+L_0x59c073ba06c0 .part v0x59c073b9eea0_0, 1, 15;
+L_0x59c073ba0790 .concat [ 1 15 0 0], L_0x7383ad5b7018, L_0x59c073ba06c0;
+L_0x59c073ba0920 .part v0x59c073b9eea0_0, 0, 1;
+L_0x59c073bb0ac0 .cmp/eq 16, L_0x59c073ba0790, L_0x7383ad5b7060;
+L_0x59c073bb0d30 .cmp/eq 16, L_0x59c073ba0790, L_0x7383ad5b70a8;
+L_0x59c073bb0fa0 .cmp/eq 16, L_0x59c073ba0790, L_0x7383ad5b70f0;
+L_0x59c073bb1320 .cmp/eq 16, L_0x59c073ba0790, L_0x7383ad5b7138;
+L_0x59c073bb1710 .cmp/eq 16, L_0x59c073ba0790, L_0x7383ad5b7180;
+L_0x59c073bb1b00 .part L_0x59c073aee710, 0, 1;
+L_0x59c073bb1d90 .part L_0x59c073aed260, 0, 5;
+L_0x59c073bb1ee0 .functor MUXZ 5, L_0x7383ad5b71c8, L_0x59c073bb1d90, L_0x59c073bb1bf0, C4<>;
+L_0x59c073bb2090 .reduce/or L_0x59c073bb2020;
+S_0x59c073b96ba0 .scope generate, "debouncer[0]" "debouncer[0]" 3 145, 3 145 0, S_0x59c073b961e0;
+ .timescale -9 -12;
+P_0x59c073b96dc0 .param/l "i" 0 3 145, +C4<00>;
+S_0x59c073b96ea0 .scope generate, "debouncer[1]" "debouncer[1]" 3 145, 3 145 0, S_0x59c073b961e0;
+ .timescale -9 -12;
+P_0x59c073b970a0 .param/l "i" 0 3 145, +C4<01>;
+S_0x59c073b97160 .scope generate, "debouncer[2]" "debouncer[2]" 3 145, 3 145 0, S_0x59c073b961e0;
+ .timescale -9 -12;
+P_0x59c073b97370 .param/l "i" 0 3 145, +C4<010>;
+S_0x59c073b97430 .scope generate, "debouncer[3]" "debouncer[3]" 3 145, 3 145 0, S_0x59c073b961e0;
+ .timescale -9 -12;
+P_0x59c073b97610 .param/l "i" 0 3 145, +C4<011>;
+S_0x59c073b976f0 .scope generate, "debouncer[4]" "debouncer[4]" 3 145, 3 145 0, S_0x59c073b961e0;
+ .timescale -9 -12;
+P_0x59c073b97920 .param/l "i" 0 3 145, +C4<0100>;
+S_0x59c073b9b400 .scope function.vec4.s7, "expected_seg" "expected_seg" 2 68, 2 68 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+; Variable expected_seg is vec4 return value of scope S_0x59c073b9b400
+v0x59c073b9b690_0 .var "nib", 3 0;
+TD_tb_gpio.expected_seg ;
+    %load/vec4 v0x59c073b9b690_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.14, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.15, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.16, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.17, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.18, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.19, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.20, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.21, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.22, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.23, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.24, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.25, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.26, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.27, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.28, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 4;
+    %cmp/u;
+    %jmp/1 T_7.29, 6;
+    %pushi/vec4 127, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.14 ;
+    %pushi/vec4 64, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.15 ;
+    %pushi/vec4 121, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.16 ;
+    %pushi/vec4 36, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.17 ;
+    %pushi/vec4 48, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.18 ;
+    %pushi/vec4 25, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.19 ;
+    %pushi/vec4 18, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.20 ;
+    %pushi/vec4 2, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.21 ;
+    %pushi/vec4 120, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.22 ;
+    %pushi/vec4 0, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.23 ;
+    %pushi/vec4 16, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.24 ;
+    %pushi/vec4 8, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.25 ;
+    %pushi/vec4 3, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.26 ;
+    %pushi/vec4 70, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.27 ;
+    %pushi/vec4 33, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.28 ;
+    %pushi/vec4 6, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.29 ;
+    %pushi/vec4 14, 0, 7;
+    %ret/vec4 0, 0, 7;  Assign to expected_seg (store_vec4_to_lval)
+    %jmp T_7.31;
+T_7.31 ;
+    %pop/vec4 1;
+    %end;
+S_0x59c073b9b770 .scope module, "gpio_bus_checker" "bus_checker" 2 56, 4 4 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /INPUT 1 "req";
+    .port_info 3 /INPUT 1 "we";
+    .port_info 4 /INPUT 16 "addr";
+    .port_info 5 /INPUT 16 "wdata";
+    .port_info 6 /INPUT 2 "be";
+    .port_info 7 /INPUT 16 "rdata";
+    .port_info 8 /INPUT 1 "ready";
+    .port_info 9 /INPUT 1 "err";
+    .port_info 10 /OUTPUT 32 "error_count";
+P_0x59c073b2fa00 .param/l "MAX_WAIT" 0 4 4, +C4<00000000000000000000001111101000>;
+P_0x59c073b2fa40 .param/l "MMIO_FIRST_PAGE" 1 4 17, C4<10000000>;
+P_0x59c073b2fa80 .param/l "MMIO_LAST_PAGE" 1 4 18, C4<10000100>;
+P_0x59c073b2fac0 .param/str "NAME" 0 4 4, "GPIO";
+P_0x59c073b2fb00 .param/l "R_TIMEOUT" 1 4 16, +C4<00000000000000000000000000000111>;
+v0x59c073b9bea0_0 .var "active", 0 0;
+v0x59c073b9bf80_0 .net "addr", 15 0, v0x59c073b9eea0_0;  alias, 1 drivers
+v0x59c073b9c070_0 .net "be", 1 0, v0x59c073b9f090_0;  alias, 1 drivers
+v0x59c073b9c170_0 .net "clk", 0 0, v0x59c073b9f410_0;  alias, 1 drivers
+v0x59c073b9c240_0 .var "done", 0 0;
+L_0x7383ad5b7210 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x59c073b9c330_0 .net "err", 0 0, L_0x7383ad5b7210;  1 drivers
+v0x59c073b9c3d0_0 .var "error_count", 31 0;
+v0x59c073b9c490_0 .var "fld_x", 0 0;
+v0x59c073b9c550_0 .var/i "last_rule", 31 0;
+v0x59c073b9c630_0 .var "max_wait", 31 0;
+v0x59c073b9c710_0 .var "n_b2b", 31 0;
+v0x59c073b9c7f0_0 .var "n_err_resp", 31 0;
+v0x59c073b9c8d0_0 .var "n_rd", 31 0;
+v0x59c073b9c9b0_0 .var "n_rule1", 31 0;
+v0x59c073b9ca90_0 .var "n_rule2", 31 0;
+v0x59c073b9cb70_0 .var "n_rule3", 31 0;
+v0x59c073b9cc50_0 .var "n_rule5", 31 0;
+v0x59c073b9cd30_0 .var "n_rule6", 31 0;
+v0x59c073b9ce10_0 .var "n_timeout", 31 0;
+v0x59c073b9cef0_0 .var "n_wr", 31 0;
+v0x59c073b9cfd0_0 .var "n_xfer", 31 0;
+v0x59c073b9d0b0_0 .var "p_addr", 15 0;
+v0x59c073b9d190_0 .var "p_be", 1 0;
+v0x59c073b9d270_0 .var "p_ready", 0 0;
+v0x59c073b9d330_0 .var "p_req", 0 0;
+v0x59c073b9d3f0_0 .var "p_wdata", 15 0;
+v0x59c073b9d4d0_0 .var "p_we", 0 0;
+v0x59c073b9d590_0 .var "pend", 0 0;
+v0x59c073b9d650_0 .net "rdata", 15 0, v0x59c073b9a1a0_0;  alias, 1 drivers
+v0x59c073b9d710_0 .net "ready", 0 0, L_0x59c073ae6d90;  alias, 1 drivers
+v0x59c073b9d7e0_0 .net "req", 0 0, v0x59c073ba0110_0;  alias, 1 drivers
+v0x59c073b9d8b0_0 .net "rst", 0 0, L_0x59c073aecc30;  alias, 1 drivers
+v0x59c073b9d950_0 .var "start", 0 0;
+v0x59c073b9d9f0_0 .var "unmapped", 0 0;
+v0x59c073b9da90_0 .var "v1", 0 0;
+v0x59c073b9db50_0 .var "v2", 0 0;
+v0x59c073b9dc10_0 .var "v3", 0 0;
+v0x59c073b9dcd0_0 .var "v5", 0 0;
+v0x59c073b9dd90_0 .var "v6", 0 0;
+v0x59c073b9de50_0 .var "vto", 0 0;
+v0x59c073b9df10_0 .var/i "wait_cnt", 31 0;
+v0x59c073b9dff0_0 .var/i "wait_next", 31 0;
+v0x59c073b9e0d0_0 .var "waiting", 0 0;
+v0x59c073b9e190_0 .net "wdata", 15 0, v0x59c073ba03e0_0;  alias, 1 drivers
+v0x59c073b9e280_0 .net "we", 0 0, v0x59c073ba04d0_0;  alias, 1 drivers
+v0x59c073b9e350_0 .var "why1", 2 0;
+v0x59c073b9e3f0_0 .var "why3", 2 0;
+v0x59c073b9e4d0_0 .var "why5", 2 0;
+v0x59c073b9e5b0_0 .var "why6", 2 0;
+E_0x59c073b7ebc0/0 .event edge, v0x59c073b9d330_0, v0x59c073b9d270_0, v0x59c073b9a420_0, v0x59c073b9bea0_0;
+E_0x59c073b7ebc0/1 .event edge, v0x59c073b9d590_0, v0x59c073b9a280_0, v0x59c073b98e40_0, v0x59c073b9ad80_0;
+E_0x59c073b7ebc0/2 .event edge, v0x59c073b990e0_0, v0x59c073b9aca0_0, v0x59c073b9e0d0_0, v0x59c073b9df10_0;
+E_0x59c073b7ebc0/3 .event edge, v0x59c073b9d0b0_0, v0x59c073b9d4d0_0, v0x59c073b9d190_0, v0x59c073b9d3f0_0;
+E_0x59c073b7ebc0/4 .event edge, v0x59c073b9d950_0, v0x59c073b9c490_0, v0x59c073b9e350_0, v0x59c073b9e3f0_0;
+E_0x59c073b7ebc0/5 .event edge, v0x59c073b9e4d0_0, v0x59c073b9c330_0, v0x59c073b9d9f0_0, v0x59c073b9e5b0_0;
+E_0x59c073b7ebc0/6 .event edge, v0x59c073b9dff0_0;
+E_0x59c073b7ebc0 .event/or E_0x59c073b7ebc0/0, E_0x59c073b7ebc0/1, E_0x59c073b7ebc0/2, E_0x59c073b7ebc0/3, E_0x59c073b7ebc0/4, E_0x59c073b7ebc0/5, E_0x59c073b7ebc0/6;
+S_0x59c073b9bca0 .scope task, "report" "report" 4 266, 4 266 0, S_0x59c073b9b770;
+ .timescale -9 -12;
+TD_tb_gpio.gpio_bus_checker.report ;
+    %vpi_call 4 268 "$display", "[bus_checker %0s] %0d transfers (%0d rd, %0d wr, %0d back-to-back, %0d err responses), max wait %0d", P_0x59c073b2fac0, v0x59c073b9cfd0_0, v0x59c073b9c8d0_0, v0x59c073b9cef0_0, v0x59c073b9c710_0, v0x59c073b9c7f0_0, v0x59c073b9c630_0 {0 0 0};
+    %vpi_call 4 271 "$display", "[bus_checker %0s] violations: rule1=%0d rule2=%0d rule3=%0d rule5=%0d rule6=%0d timeout=%0d error_count=%0d", P_0x59c073b2fac0, v0x59c073b9c9b0_0, v0x59c073b9ca90_0, v0x59c073b9cb70_0, v0x59c073b9cc50_0, v0x59c073b9cd30_0, v0x59c073b9ce10_0, v0x59c073b9c3d0_0 {0 0 0};
+    %end;
+S_0x59c073b9e850 .scope task, "peek_reg" "peek_reg" 2 214, 2 214 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073b9e9e0_0 .var "t_addr", 15 0;
+v0x59c073b9eae0_0 .var "t_rdata", 15 0;
+TD_tb_gpio.peek_reg ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %load/vec4 v0x59c073b9e9e0_0;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %load/vec4 v0x59c073b9e9e0_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0 T_9.32, 8;
+    %pushi/vec4 2, 0, 2;
+    %jmp/1 T_9.33, 8;
+T_9.32 ; End of true expr.
+    %pushi/vec4 3, 0, 2;
+    %jmp/0 T_9.33, 8;
+ ; End of false expr.
+    %blend;
+T_9.33;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9ff60_0;
+    %store/vec4 v0x59c073b9eae0_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %end;
+S_0x59c073b9ebc0 .scope task, "sync_to_digit0" "sync_to_digit0" 2 230, 2 230 0, S_0x59c073b3cec0;
+ .timescale -9 -12;
+v0x59c073b9eda0_0 .var/i "guard", 31 0;
+TD_tb_gpio.sync_to_digit0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9eda0_0, 0, 32;
+T_10.34 ;
+    %load/vec4 v0x59c073b9efd0_0;
+    %pushi/vec4 7, 0, 4;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9eda0_0;
+    %cmpi/s 100, 0, 32;
+    %flag_get/vec4 5;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz T_10.35, 8;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9eda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9eda0_0, 0, 32;
+    %jmp T_10.34;
+T_10.35 ;
+T_10.36 ;
+    %load/vec4 v0x59c073b9efd0_0;
+    %pushi/vec4 14, 0, 4;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9eda0_0;
+    %cmpi/s 200, 0, 32;
+    %flag_get/vec4 5;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz T_10.37, 8;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9eda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9eda0_0, 0, 32;
+    %jmp T_10.36;
+T_10.37 ;
+    %end;
+    .scope S_0x59c073b96ba0;
+T_11 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_11.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 0, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %ix/load 4, 0, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %jmp T_11.1;
+T_11.0 ;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 0, 2;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 1, 0, 2;
+    %cmp/e;
+    %jmp/0xz  T_11.2, 4;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 0, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_11.3;
+T_11.2 ;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_11.4, 5;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 0, 2;
+    %ix/load 4, 0, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 0, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_11.5;
+T_11.4 ;
+    %ix/load 4, 0, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %addi 1, 0, 2;
+    %ix/load 3, 0, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+T_11.5 ;
+T_11.3 ;
+T_11.1 ;
+    %jmp T_11;
+    .thread T_11;
+    .scope S_0x59c073b96ea0;
+T_12 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_12.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 1, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %ix/load 4, 1, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %jmp T_12.1;
+T_12.0 ;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 1, 2;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 1, 1, 2;
+    %cmp/e;
+    %jmp/0xz  T_12.2, 4;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 1, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_12.3;
+T_12.2 ;
+    %ix/load 4, 1, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_12.4, 5;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 1, 2;
+    %ix/load 4, 1, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 1, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_12.5;
+T_12.4 ;
+    %ix/load 4, 1, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %addi 1, 0, 2;
+    %ix/load 3, 1, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+T_12.5 ;
+T_12.3 ;
+T_12.1 ;
+    %jmp T_12;
+    .thread T_12;
+    .scope S_0x59c073b97160;
+T_13 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_13.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 2, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %ix/load 4, 2, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %jmp T_13.1;
+T_13.0 ;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 2, 3;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 1, 2, 3;
+    %cmp/e;
+    %jmp/0xz  T_13.2, 4;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 2, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_13.3;
+T_13.2 ;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_13.4, 5;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 2, 3;
+    %ix/load 4, 2, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 2, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_13.5;
+T_13.4 ;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %addi 1, 0, 2;
+    %ix/load 3, 2, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+T_13.5 ;
+T_13.3 ;
+T_13.1 ;
+    %jmp T_13;
+    .thread T_13;
+    .scope S_0x59c073b97430;
+T_14 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_14.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 3, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %ix/load 4, 3, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %jmp T_14.1;
+T_14.0 ;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 3, 3;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 1, 3, 3;
+    %cmp/e;
+    %jmp/0xz  T_14.2, 4;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 3, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_14.3;
+T_14.2 ;
+    %ix/load 4, 3, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_14.4, 5;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 3, 3;
+    %ix/load 4, 3, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 3, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_14.5;
+T_14.4 ;
+    %ix/load 4, 3, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %addi 1, 0, 2;
+    %ix/load 3, 3, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+T_14.5 ;
+T_14.3 ;
+T_14.1 ;
+    %jmp T_14;
+    .thread T_14;
+    .scope S_0x59c073b976f0;
+T_15 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_15.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 4, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %ix/load 4, 4, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %jmp T_15.1;
+T_15.0 ;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 4, 4;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 1, 4, 4;
+    %cmp/e;
+    %jmp/0xz  T_15.2, 4;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 4, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_15.3;
+T_15.2 ;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_15.4, 5;
+    %load/vec4 v0x59c073b99700_0;
+    %parti/s 1, 4, 4;
+    %ix/load 4, 4, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b992a0_0, 4, 5;
+    %pushi/vec4 0, 0, 2;
+    %ix/load 3, 4, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+    %jmp T_15.5;
+T_15.4 ;
+    %ix/load 4, 4, 0;
+    %flag_set/imm 4, 0;
+    %load/vec4a v0x59c073b99da0, 4;
+    %addi 1, 0, 2;
+    %ix/load 3, 4, 0;
+    %flag_set/imm 4, 0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x59c073b99da0, 0, 4;
+T_15.5 ;
+T_15.3 ;
+T_15.1 ;
+    %jmp T_15;
+    .thread T_15;
+    .scope S_0x59c073b961e0;
+T_16 ;
+    %wait E_0x59c073b7eb80;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %load/vec4 v0x59c073b98f20_0;
+    %dup/vec4;
+    %pushi/vec4 32768, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.0, 6;
+    %dup/vec4;
+    %pushi/vec4 32770, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.1, 6;
+    %dup/vec4;
+    %pushi/vec4 32772, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.2, 6;
+    %dup/vec4;
+    %pushi/vec4 32774, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.3, 6;
+    %dup/vec4;
+    %pushi/vec4 32776, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.4, 6;
+    %dup/vec4;
+    %pushi/vec4 32778, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.5, 6;
+    %dup/vec4;
+    %pushi/vec4 32780, 0, 16;
+    %cmp/u;
+    %jmp/1 T_16.6, 6;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.0 ;
+    %load/vec4 v0x59c073b9a0c0_0;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.1 ;
+    %load/vec4 v0x59c073b9abc0_0;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.2 ;
+    %pushi/vec4 0, 0, 11;
+    %load/vec4 v0x59c073b992a0_0;
+    %parti/s 4, 1, 2;
+    %concat/vec4; draw_concat_vec4
+    %concati/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.3 ;
+    %pushi/vec4 0, 0, 11;
+    %load/vec4 v0x59c073b99460_0;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.4 ;
+    %pushi/vec4 0, 0, 11;
+    %load/vec4 v0x59c073b99540_0;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.5 ;
+    %load/vec4 v0x59c073b9a840_0;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.6 ;
+    %load/vec4 v0x59c073b9a760_0;
+    %store/vec4 v0x59c073b9a1a0_0, 0, 16;
+    %jmp T_16.8;
+T_16.8 ;
+    %pop/vec4 1;
+    %jmp T_16;
+    .thread T_16, $push;
+    .scope S_0x59c073b961e0;
+T_17 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_17.0, 8;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9a0c0_0, 0;
+    %jmp T_17.1;
+T_17.0 ;
+    %load/vec4 v0x59c073b9afc0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_17.2, 8;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_17.4, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 0, 2;
+    %ix/load 4, 0, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a0c0_0, 4, 5;
+T_17.4 ;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 1, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_17.6, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 8, 5;
+    %ix/load 4, 8, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a0c0_0, 4, 5;
+T_17.6 ;
+T_17.2 ;
+T_17.1 ;
+    %jmp T_17;
+    .thread T_17;
+    .scope S_0x59c073b961e0;
+T_18 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_18.0, 8;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9aae0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9abc0_0, 0;
+    %jmp T_18.1;
+T_18.0 ;
+    %load/vec4 v0x59c073b9aa00_0;
+    %assign/vec4 v0x59c073b9aae0_0, 0;
+    %load/vec4 v0x59c073b9aae0_0;
+    %assign/vec4 v0x59c073b9abc0_0, 0;
+T_18.1 ;
+    %jmp T_18;
+    .thread T_18;
+    .scope S_0x59c073b961e0;
+T_19 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_19.0, 8;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x59c073b99620_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x59c073b99700_0, 0;
+    %jmp T_19.1;
+T_19.0 ;
+    %load/vec4 v0x59c073b991c0_0;
+    %assign/vec4 v0x59c073b99620_0, 0;
+    %load/vec4 v0x59c073b99620_0;
+    %assign/vec4 v0x59c073b99700_0, 0;
+T_19.1 ;
+    %jmp T_19;
+    .thread T_19;
+    .scope S_0x59c073b961e0;
+T_20 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_20.0, 8;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x59c073b99380_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x59c073b99460_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x59c073b99540_0, 0;
+    %jmp T_20.1;
+T_20.0 ;
+    %load/vec4 v0x59c073b992a0_0;
+    %assign/vec4 v0x59c073b99380_0, 0;
+    %load/vec4 v0x59c073b99460_0;
+    %load/vec4 v0x59c073b999a0_0;
+    %inv;
+    %and;
+    %load/vec4 v0x59c073b9a4e0_0;
+    %or;
+    %assign/vec4 v0x59c073b99460_0, 0;
+    %load/vec4 v0x59c073b9af00_0;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 0, 2;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_20.2, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 5, 0, 2;
+    %assign/vec4 v0x59c073b99540_0, 0;
+T_20.2 ;
+T_20.1 ;
+    %jmp T_20;
+    .thread T_20;
+    .scope S_0x59c073b961e0;
+T_21 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_21.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x59c073b9a340_0, 0;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x59c073b99e60_0, 0;
+    %jmp T_21.1;
+T_21.0 ;
+    %load/vec4 v0x59c073b9a340_0;
+    %cmpi/u 3, 0, 2;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_21.2, 5;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x59c073b9a340_0, 0;
+    %load/vec4 v0x59c073b99e60_0;
+    %addi 1, 0, 2;
+    %assign/vec4 v0x59c073b99e60_0, 0;
+    %jmp T_21.3;
+T_21.2 ;
+    %load/vec4 v0x59c073b9a340_0;
+    %addi 1, 0, 2;
+    %assign/vec4 v0x59c073b9a340_0, 0;
+T_21.3 ;
+T_21.1 ;
+    %jmp T_21;
+    .thread T_21;
+    .scope S_0x59c073b961e0;
+T_22 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.0, 8;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9a840_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9a760_0, 0;
+    %jmp T_22.1;
+T_22.0 ;
+    %load/vec4 v0x59c073b9b140_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.2, 8;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.4, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 0, 2;
+    %ix/load 4, 0, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a840_0, 4, 5;
+T_22.4 ;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 1, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.6, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 8, 5;
+    %ix/load 4, 8, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a840_0, 4, 5;
+T_22.6 ;
+T_22.2 ;
+    %load/vec4 v0x59c073b9b080_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.8, 8;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.10, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 0, 2;
+    %ix/load 4, 0, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a760_0, 4, 5;
+T_22.10 ;
+    %load/vec4 v0x59c073b997e0_0;
+    %parti/s 1, 1, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_22.12, 8;
+    %load/vec4 v0x59c073b998c0_0;
+    %parti/s 8, 8, 5;
+    %ix/load 4, 8, 0;
+    %ix/load 5, 0, 0;
+    %flag_set/imm 4, 0;
+    %assign/vec4/off/d v0x59c073b9a760_0, 4, 5;
+T_22.12 ;
+T_22.8 ;
+T_22.1 ;
+    %jmp T_22;
+    .thread T_22;
+    .scope S_0x59c073b961e0;
+T_23 ;
+    %wait E_0x59c073b7eb40;
+    %load/vec4 v0x59c073b99e60_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_23.0, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_23.1, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_23.2, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 2;
+    %cmp/u;
+    %jmp/1 T_23.3, 6;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x59c073b99cc0_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073b99b40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b99c00_0, 0, 1;
+    %jmp T_23.5;
+T_23.0 ;
+    %load/vec4 v0x59c073b9a840_0;
+    %parti/s 4, 0, 2;
+    %store/vec4 v0x59c073b99cc0_0, 0, 4;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 4, 4;
+    %store/vec4 v0x59c073b99b40_0, 0, 1;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 8, 5;
+    %store/vec4 v0x59c073b99c00_0, 0, 1;
+    %jmp T_23.5;
+T_23.1 ;
+    %load/vec4 v0x59c073b9a840_0;
+    %parti/s 4, 4, 4;
+    %store/vec4 v0x59c073b99cc0_0, 0, 4;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 5, 4;
+    %store/vec4 v0x59c073b99b40_0, 0, 1;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 9, 5;
+    %store/vec4 v0x59c073b99c00_0, 0, 1;
+    %jmp T_23.5;
+T_23.2 ;
+    %load/vec4 v0x59c073b9a840_0;
+    %parti/s 4, 8, 5;
+    %store/vec4 v0x59c073b99cc0_0, 0, 4;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 6, 4;
+    %store/vec4 v0x59c073b99b40_0, 0, 1;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 10, 5;
+    %store/vec4 v0x59c073b99c00_0, 0, 1;
+    %jmp T_23.5;
+T_23.3 ;
+    %load/vec4 v0x59c073b9a840_0;
+    %parti/s 4, 12, 5;
+    %store/vec4 v0x59c073b99cc0_0, 0, 4;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 7, 4;
+    %store/vec4 v0x59c073b99b40_0, 0, 1;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 11, 5;
+    %store/vec4 v0x59c073b99c00_0, 0, 1;
+    %jmp T_23.5;
+T_23.5 ;
+    %pop/vec4 1;
+    %jmp T_23;
+    .thread T_23, $push;
+    .scope S_0x59c073b961e0;
+T_24 ;
+    %wait E_0x59c073ada1e0;
+    %load/vec4 v0x59c073b99cc0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.0, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.1, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.2, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.3, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.4, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.5, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.6, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.7, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.8, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.9, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.10, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.11, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.12, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.13, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.14, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 4;
+    %cmp/u;
+    %jmp/1 T_24.15, 6;
+    %pushi/vec4 127, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.0 ;
+    %pushi/vec4 64, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.1 ;
+    %pushi/vec4 121, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.2 ;
+    %pushi/vec4 36, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.3 ;
+    %pushi/vec4 48, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.4 ;
+    %pushi/vec4 25, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.5 ;
+    %pushi/vec4 18, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.6 ;
+    %pushi/vec4 2, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.7 ;
+    %pushi/vec4 120, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.8 ;
+    %pushi/vec4 0, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.9 ;
+    %pushi/vec4 16, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.10 ;
+    %pushi/vec4 8, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.11 ;
+    %pushi/vec4 3, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.12 ;
+    %pushi/vec4 70, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.13 ;
+    %pushi/vec4 33, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.14 ;
+    %pushi/vec4 6, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.15 ;
+    %pushi/vec4 14, 0, 7;
+    %store/vec4 v0x59c073b9a920_0, 0, 7;
+    %jmp T_24.17;
+T_24.17 ;
+    %pop/vec4 1;
+    %jmp T_24;
+    .thread T_24, $push;
+    .scope S_0x59c073b961e0;
+T_25 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9a5c0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_25.0, 8;
+    %pushi/vec4 15, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %pushi/vec4 127, 0, 7;
+    %assign/vec4 v0x59c073b9a680_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x59c073b99f40_0, 0;
+    %jmp T_25.1;
+T_25.0 ;
+    %pushi/vec4 15, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %pushi/vec4 127, 0, 7;
+    %assign/vec4 v0x59c073b9a680_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x59c073b99f40_0, 0;
+    %load/vec4 v0x59c073b9a760_0;
+    %parti/s 1, 0, 2;
+    %load/vec4 v0x59c073b99b40_0;
+    %nor/r;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_25.2, 8;
+    %load/vec4 v0x59c073b99e60_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_25.4, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_25.5, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_25.6, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 2;
+    %cmp/u;
+    %jmp/1 T_25.7, 6;
+    %pushi/vec4 15, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %jmp T_25.9;
+T_25.4 ;
+    %pushi/vec4 14, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %jmp T_25.9;
+T_25.5 ;
+    %pushi/vec4 13, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %jmp T_25.9;
+T_25.6 ;
+    %pushi/vec4 11, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %jmp T_25.9;
+T_25.7 ;
+    %pushi/vec4 7, 0, 4;
+    %assign/vec4 v0x59c073b99000_0, 0;
+    %jmp T_25.9;
+T_25.9 ;
+    %pop/vec4 1;
+    %load/vec4 v0x59c073b9a920_0;
+    %assign/vec4 v0x59c073b9a680_0, 0;
+    %load/vec4 v0x59c073b99c00_0;
+    %inv;
+    %assign/vec4 v0x59c073b99f40_0, 0;
+T_25.2 ;
+T_25.1 ;
+    %jmp T_25;
+    .thread T_25;
+    .scope S_0x59c073b9b770;
+T_26 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c3d0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9cfd0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c8d0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9cef0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c710_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c7f0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c630_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c9b0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9ca90_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9cb70_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9cc50_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9cd30_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9ce10_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9c550_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9d330_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9d270_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9d4d0_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9d0b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9d3f0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9d190_0, 0, 2;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9df10_0, 0, 32;
+    %end;
+    .thread T_26;
+    .scope S_0x59c073b9b770;
+T_27 ;
+    %wait E_0x59c073b7ebc0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9da90_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9db50_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9dc10_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9dcd0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9dd90_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9de50_0, 0, 1;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x59c073b9e3f0_0, 0, 3;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x59c073b9e5b0_0, 0, 3;
+    %load/vec4 v0x59c073b9d330_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9d270_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %store/vec4 v0x59c073b9d590_0, 0, 1;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %store/vec4 v0x59c073b9bea0_0, 0, 1;
+    %load/vec4 v0x59c073b9bea0_0;
+    %load/vec4 v0x59c073b9d590_0;
+    %nor/r;
+    %and;
+    %store/vec4 v0x59c073b9d950_0, 0, 1;
+    %load/vec4 v0x59c073b9bea0_0;
+    %load/vec4 v0x59c073b9d710_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %store/vec4 v0x59c073b9e0d0_0, 0, 1;
+    %load/vec4 v0x59c073b9bea0_0;
+    %load/vec4 v0x59c073b9d710_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %and;
+    %store/vec4 v0x59c073b9c240_0, 0, 1;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 1, 15, 5;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %pushi/vec4 128, 0, 8;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 8, 8, 5;
+    %cmp/u;
+    %flag_get/vec4 4;
+    %flag_get/vec4 5;
+    %or;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 8, 8, 5;
+    %cmpi/u 132, 0, 8;
+    %flag_get/vec4 4;
+    %flag_get/vec4 5;
+    %or;
+    %and;
+    %nor/r;
+    %and;
+    %store/vec4 v0x59c073b9d9f0_0, 0, 1;
+    %load/vec4 v0x59c073b9e280_0;
+    %load/vec4 v0x59c073b9bf80_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0x59c073b9c070_0;
+    %concat/vec4; draw_concat_vec4
+    %xor/r;
+    %pushi/vec4 0, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9e280_0;
+    %load/vec4 v0x59c073b9bf80_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0x59c073b9c070_0;
+    %concat/vec4; draw_concat_vec4
+    %xor/r;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %load/vec4 v0x59c073b9e280_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9e190_0;
+    %xor/r;
+    %pushi/vec4 0, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %load/vec4 v0x59c073b9e190_0;
+    %xor/r;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %or;
+    %store/vec4 v0x59c073b9c490_0, 0, 1;
+    %load/vec4 v0x59c073b9e0d0_0;
+    %flag_set/vec4 8;
+    %jmp/0 T_27.0, 8;
+    %load/vec4 v0x59c073b9d590_0;
+    %flag_set/vec4 9;
+    %jmp/0 T_27.2, 9;
+    %load/vec4 v0x59c073b9df10_0;
+    %addi 1, 0, 32;
+    %jmp/1 T_27.3, 9;
+T_27.2 ; End of true expr.
+    %pushi/vec4 1, 0, 32;
+    %jmp/0 T_27.3, 9;
+ ; End of false expr.
+    %blend;
+T_27.3;
+    %jmp/1 T_27.1, 8;
+T_27.0 ; End of true expr.
+    %pushi/vec4 0, 0, 32;
+    %jmp/0 T_27.1, 8;
+ ; End of false expr.
+    %blend;
+T_27.1;
+    %store/vec4 v0x59c073b9dff0_0, 0, 32;
+    %load/vec4 v0x59c073b9d590_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.4, 8;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %cmpi/ne 1, 0, 1;
+    %jmp/0xz  T_27.6, 6;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %jmp T_27.7;
+T_27.6 ;
+    %load/vec4 v0x59c073b9bf80_0;
+    %load/vec4 v0x59c073b9d0b0_0;
+    %cmp/ne;
+    %jmp/0xz  T_27.8, 6;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %jmp T_27.9;
+T_27.8 ;
+    %load/vec4 v0x59c073b9e280_0;
+    %load/vec4 v0x59c073b9d4d0_0;
+    %cmp/ne;
+    %jmp/0xz  T_27.10, 6;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %jmp T_27.11;
+T_27.10 ;
+    %load/vec4 v0x59c073b9c070_0;
+    %load/vec4 v0x59c073b9d190_0;
+    %cmp/ne;
+    %jmp/0xz  T_27.12, 6;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %jmp T_27.13;
+T_27.12 ;
+    %load/vec4 v0x59c073b9e190_0;
+    %load/vec4 v0x59c073b9d3f0_0;
+    %cmp/ne;
+    %jmp/0xz  T_27.14, 6;
+    %pushi/vec4 5, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+T_27.14 ;
+T_27.13 ;
+T_27.11 ;
+T_27.9 ;
+T_27.7 ;
+    %jmp T_27.5;
+T_27.4 ;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %pushi/vec4 0, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.16, 8;
+    %pushi/vec4 6, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+    %jmp T_27.17;
+T_27.16 ;
+    %load/vec4 v0x59c073b9d950_0;
+    %load/vec4 v0x59c073b9c490_0;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.18, 8;
+    %pushi/vec4 7, 0, 3;
+    %store/vec4 v0x59c073b9e350_0, 0, 3;
+T_27.18 ;
+T_27.17 ;
+T_27.5 ;
+    %load/vec4 v0x59c073b9e350_0;
+    %pushi/vec4 0, 0, 3;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %store/vec4 v0x59c073b9da90_0, 0, 1;
+    %load/vec4 v0x59c073b9bea0_0;
+    %load/vec4 v0x59c073b9d710_0;
+    %pushi/vec4 0, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %load/vec4 v0x59c073b9d710_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/ne;
+    %flag_get/vec4 6;
+    %and;
+    %store/vec4 v0x59c073b9db50_0, 0, 1;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %cmpi/e 0, 0, 1;
+    %jmp/0xz  T_27.20, 6;
+    %load/vec4 v0x59c073b9d710_0;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_27.22, 6;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x59c073b9e3f0_0, 0, 3;
+    %jmp T_27.23;
+T_27.22 ;
+    %load/vec4 v0x59c073b9d710_0;
+    %cmpi/ne 0, 0, 1;
+    %jmp/0xz  T_27.24, 6;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x59c073b9e3f0_0, 0, 3;
+T_27.24 ;
+T_27.23 ;
+T_27.20 ;
+    %load/vec4 v0x59c073b9e3f0_0;
+    %pushi/vec4 0, 0, 3;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %store/vec4 v0x59c073b9dc10_0, 0, 1;
+    %load/vec4 v0x59c073b9d950_0;
+    %load/vec4 v0x59c073b9c490_0;
+    %nor/r;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.26, 8;
+    %load/vec4 v0x59c073b9c070_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_27.28, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 2;
+    %cmp/u;
+    %jmp/1 T_27.29, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_27.30, 6;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 1, 0, 2;
+    %cmpi/e 0, 0, 1;
+    %jmp/0xz  T_27.33, 4;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+T_27.33 ;
+    %jmp T_27.32;
+T_27.28 ;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+    %jmp T_27.32;
+T_27.29 ;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 1, 0, 2;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_27.35, 4;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+T_27.35 ;
+    %jmp T_27.32;
+T_27.30 ;
+    %load/vec4 v0x59c073b9bf80_0;
+    %parti/s 1, 0, 2;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_27.37, 4;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+T_27.37 ;
+    %jmp T_27.32;
+T_27.32 ;
+    %pop/vec4 1;
+    %load/vec4 v0x59c073b9e4d0_0;
+    %pushi/vec4 0, 0, 3;
+    %cmp/e;
+    %flag_get/vec4 4;
+    %load/vec4 v0x59c073b9e280_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 4;
+    %and;
+    %load/vec4 v0x59c073b9c070_0;
+    %pushi/vec4 3, 0, 2;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %and;
+    %load/vec4 v0x59c073b9e190_0;
+    %parti/s 8, 8, 5;
+    %load/vec4 v0x59c073b9e190_0;
+    %parti/s 8, 0, 2;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.39, 8;
+    %pushi/vec4 5, 0, 3;
+    %store/vec4 v0x59c073b9e4d0_0, 0, 3;
+T_27.39 ;
+T_27.26 ;
+    %load/vec4 v0x59c073b9e4d0_0;
+    %pushi/vec4 0, 0, 3;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %store/vec4 v0x59c073b9dcd0_0, 0, 1;
+    %load/vec4 v0x59c073b9c330_0;
+    %cmpi/ne 0, 0, 1;
+    %jmp/0xz  T_27.41, 6;
+    %load/vec4 v0x59c073b9c330_0;
+    %cmpi/ne 1, 0, 1;
+    %jmp/0xz  T_27.43, 6;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x59c073b9e5b0_0, 0, 3;
+    %jmp T_27.44;
+T_27.43 ;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %cmpi/ne 1, 0, 1;
+    %jmp/0xz  T_27.45, 6;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x59c073b9e5b0_0, 0, 3;
+    %jmp T_27.46;
+T_27.45 ;
+    %load/vec4 v0x59c073b9d710_0;
+    %cmpi/ne 1, 0, 1;
+    %jmp/0xz  T_27.47, 6;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x59c073b9e5b0_0, 0, 3;
+    %jmp T_27.48;
+T_27.47 ;
+    %load/vec4 v0x59c073b9d9f0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_27.49, 8;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x59c073b9e5b0_0, 0, 3;
+T_27.49 ;
+T_27.48 ;
+T_27.46 ;
+T_27.44 ;
+T_27.41 ;
+    %load/vec4 v0x59c073b9e5b0_0;
+    %pushi/vec4 0, 0, 3;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %store/vec4 v0x59c073b9dd90_0, 0, 1;
+    %load/vec4 v0x59c073b9e0d0_0;
+    %load/vec4 v0x59c073b9dff0_0;
+    %pushi/vec4 1000, 0, 32;
+    %cmp/e;
+    %flag_get/vec4 4;
+    %and;
+    %store/vec4 v0x59c073b9de50_0, 0, 1;
+    %jmp T_27;
+    .thread T_27, $push;
+    .scope S_0x59c073b9b770;
+T_28 ;
+    %wait E_0x59c073a71700;
+    %load/vec4 v0x59c073b9d8b0_0;
+    %cmpi/ne 0, 0, 1;
+    %jmp/0xz  T_28.0, 6;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x59c073b9d330_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x59c073b9d270_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x59c073b9d4d0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9d0b0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x59c073b9d3f0_0, 0;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x59c073b9d190_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x59c073b9df10_0, 0;
+    %jmp T_28.1;
+T_28.0 ;
+    %load/vec4 v0x59c073b9da90_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.2, 8;
+    %load/vec4 v0x59c073b9e350_0;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.4, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.5, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.6, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.7, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.8, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.9, 6;
+    %vpi_call 4 186 "$display", "BUSCHK %0s t=%0t rule 1: request fields not valid we=%b addr=%h be=%b wdata=%h", P_0x59c073b2fac0, $time, v0x59c073b9e280_0, v0x59c073b9bf80_0, v0x59c073b9c070_0, v0x59c073b9e190_0 {0 0 0};
+    %jmp T_28.11;
+T_28.4 ;
+    %vpi_call 4 174 "$display", "BUSCHK %0s t=%0t rule 1: req withdrawn before ready (addr=%h)", P_0x59c073b2fac0, $time, v0x59c073b9d0b0_0 {0 0 0};
+    %jmp T_28.11;
+T_28.5 ;
+    %vpi_call 4 176 "$display", "BUSCHK %0s t=%0t rule 1: addr changed while waiting (%h -> %h)", P_0x59c073b2fac0, $time, v0x59c073b9d0b0_0, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.11;
+T_28.6 ;
+    %vpi_call 4 178 "$display", "BUSCHK %0s t=%0t rule 1: we changed while waiting (%b -> %b) addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9d4d0_0, v0x59c073b9e280_0, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.11;
+T_28.7 ;
+    %vpi_call 4 180 "$display", "BUSCHK %0s t=%0t rule 1: be changed while waiting (%b -> %b) addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9d190_0, v0x59c073b9c070_0, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.11;
+T_28.8 ;
+    %vpi_call 4 182 "$display", "BUSCHK %0s t=%0t rule 1: wdata changed while waiting (%h -> %h) addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9d3f0_0, v0x59c073b9e190_0, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.11;
+T_28.9 ;
+    %vpi_call 4 184 "$display", "BUSCHK %0s t=%0t rule 1: req is not 0/1 (%b)", P_0x59c073b2fac0, $time, v0x59c073b9d7e0_0 {0 0 0};
+    %jmp T_28.11;
+T_28.11 ;
+    %pop/vec4 1;
+T_28.2 ;
+    %load/vec4 v0x59c073b9db50_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.12, 8;
+    %vpi_call 4 191 "$display", "BUSCHK %0s t=%0t rule 2: ready is not 0/1 (%b) during a request, addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9d710_0, v0x59c073b9bf80_0 {0 0 0};
+T_28.12 ;
+    %load/vec4 v0x59c073b9dc10_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.14, 8;
+    %load/vec4 v0x59c073b9e3f0_0;
+    %cmpi/e 1, 0, 3;
+    %jmp/0xz  T_28.16, 4;
+    %vpi_call 4 196 "$display", "BUSCHK %0s t=%0t rule 3: ready=1 while req=0", P_0x59c073b2fac0, $time {0 0 0};
+    %jmp T_28.17;
+T_28.16 ;
+    %vpi_call 4 198 "$display", "BUSCHK %0s t=%0t rule 3: ready is not 0 (%b) while req=0", P_0x59c073b2fac0, $time, v0x59c073b9d710_0 {0 0 0};
+T_28.17 ;
+T_28.14 ;
+    %load/vec4 v0x59c073b9dcd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.18, 8;
+    %load/vec4 v0x59c073b9e4d0_0;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.20, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.21, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.22, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.23, 6;
+    %vpi_call 4 211 "$display", "BUSCHK %0s t=%0t rule 5: byte write not replicated, wdata=%h be=%b addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9e190_0, v0x59c073b9c070_0, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.25;
+T_28.20 ;
+    %vpi_call 4 203 "$display", "BUSCHK %0s t=%0t rule 5: be=00 (no byte lane) addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.25;
+T_28.21 ;
+    %vpi_call 4 205 "$display", "BUSCHK %0s t=%0t rule 5: halfword access (be=11) at odd addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.25;
+T_28.22 ;
+    %vpi_call 4 207 "$display", "BUSCHK %0s t=%0t rule 5: be=01 (even lane) at odd addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.25;
+T_28.23 ;
+    %vpi_call 4 209 "$display", "BUSCHK %0s t=%0t rule 5: be=10 (odd lane) at even addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.25;
+T_28.25 ;
+    %pop/vec4 1;
+T_28.18 ;
+    %load/vec4 v0x59c073b9dd90_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.26, 8;
+    %load/vec4 v0x59c073b9e5b0_0;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.28, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.29, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 3;
+    %cmp/u;
+    %jmp/1 T_28.30, 6;
+    %vpi_call 4 219 "$display", "BUSCHK %0s t=%0t rule 6: err=1 for mapped addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.32;
+T_28.28 ;
+    %vpi_call 4 216 "$display", "BUSCHK %0s t=%0t rule 6: err is not 0/1 (%b)", P_0x59c073b2fac0, $time, v0x59c073b9c330_0 {0 0 0};
+    %jmp T_28.32;
+T_28.29 ;
+    %vpi_call 4 217 "$display", "BUSCHK %0s t=%0t rule 6: err=1 without req", P_0x59c073b2fac0, $time {0 0 0};
+    %jmp T_28.32;
+T_28.30 ;
+    %vpi_call 4 218 "$display", "BUSCHK %0s t=%0t rule 6: err=1 without ready, addr=%h", P_0x59c073b2fac0, $time, v0x59c073b9bf80_0 {0 0 0};
+    %jmp T_28.32;
+T_28.32 ;
+    %pop/vec4 1;
+T_28.26 ;
+    %load/vec4 v0x59c073b9de50_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.33, 8;
+    %vpi_call 4 223 "$display", "BUSCHK %0s t=%0t rule %0d: timeout, no ready after %0d cycles, addr=%h", P_0x59c073b2fac0, $time, P_0x59c073b2fb00, P_0x59c073b2fa00, v0x59c073b9bf80_0 {0 0 0};
+T_28.33 ;
+    %load/vec4 v0x59c073b9c3d0_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9da90_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9db50_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dc10_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dcd0_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dd90_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9de50_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9c3d0_0, 0;
+    %load/vec4 v0x59c073b9c9b0_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9da90_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9c9b0_0, 0;
+    %load/vec4 v0x59c073b9ca90_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9db50_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9ca90_0, 0;
+    %load/vec4 v0x59c073b9cb70_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dc10_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9cb70_0, 0;
+    %load/vec4 v0x59c073b9cc50_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dcd0_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9cc50_0, 0;
+    %load/vec4 v0x59c073b9cd30_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9dd90_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9cd30_0, 0;
+    %load/vec4 v0x59c073b9ce10_0;
+    %pushi/vec4 0, 0, 31;
+    %load/vec4 v0x59c073b9de50_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x59c073b9ce10_0, 0;
+    %load/vec4 v0x59c073b9de50_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.35, 8;
+    %pushi/vec4 7, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+    %jmp T_28.36;
+T_28.35 ;
+    %load/vec4 v0x59c073b9dd90_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.37, 8;
+    %pushi/vec4 6, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+    %jmp T_28.38;
+T_28.37 ;
+    %load/vec4 v0x59c073b9dcd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.39, 8;
+    %pushi/vec4 5, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+    %jmp T_28.40;
+T_28.39 ;
+    %load/vec4 v0x59c073b9dc10_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.41, 8;
+    %pushi/vec4 3, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+    %jmp T_28.42;
+T_28.41 ;
+    %load/vec4 v0x59c073b9db50_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.43, 8;
+    %pushi/vec4 2, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+    %jmp T_28.44;
+T_28.43 ;
+    %load/vec4 v0x59c073b9da90_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.45, 8;
+    %pushi/vec4 1, 0, 32;
+    %assign/vec4 v0x59c073b9c550_0, 0;
+T_28.45 ;
+T_28.44 ;
+T_28.42 ;
+T_28.40 ;
+T_28.38 ;
+T_28.36 ;
+    %load/vec4 v0x59c073b9c240_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.47, 8;
+    %load/vec4 v0x59c073b9cfd0_0;
+    %addi 1, 0, 32;
+    %assign/vec4 v0x59c073b9cfd0_0, 0;
+    %load/vec4 v0x59c073b9e280_0;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_28.49, 6;
+    %load/vec4 v0x59c073b9cef0_0;
+    %addi 1, 0, 32;
+    %assign/vec4 v0x59c073b9cef0_0, 0;
+    %jmp T_28.50;
+T_28.49 ;
+    %load/vec4 v0x59c073b9c8d0_0;
+    %addi 1, 0, 32;
+    %assign/vec4 v0x59c073b9c8d0_0, 0;
+T_28.50 ;
+    %load/vec4 v0x59c073b9c330_0;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_28.51, 6;
+    %load/vec4 v0x59c073b9c7f0_0;
+    %addi 1, 0, 32;
+    %assign/vec4 v0x59c073b9c7f0_0, 0;
+T_28.51 ;
+    %load/vec4 v0x59c073b9d590_0;
+    %load/vec4 v0x59c073b9c630_0;
+    %load/vec4 v0x59c073b9df10_0;
+    %cmp/u;
+    %flag_get/vec4 5;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.53, 8;
+    %load/vec4 v0x59c073b9df10_0;
+    %assign/vec4 v0x59c073b9c630_0, 0;
+T_28.53 ;
+T_28.47 ;
+    %load/vec4 v0x59c073b9d950_0;
+    %load/vec4 v0x59c073b9d330_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %and;
+    %load/vec4 v0x59c073b9d270_0;
+    %pushi/vec4 1, 0, 1;
+    %cmp/e;
+    %flag_get/vec4 6;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_28.55, 8;
+    %load/vec4 v0x59c073b9c710_0;
+    %addi 1, 0, 32;
+    %assign/vec4 v0x59c073b9c710_0, 0;
+T_28.55 ;
+    %load/vec4 v0x59c073b9d7e0_0;
+    %assign/vec4 v0x59c073b9d330_0, 0;
+    %load/vec4 v0x59c073b9d710_0;
+    %assign/vec4 v0x59c073b9d270_0, 0;
+    %load/vec4 v0x59c073b9e280_0;
+    %assign/vec4 v0x59c073b9d4d0_0, 0;
+    %load/vec4 v0x59c073b9bf80_0;
+    %assign/vec4 v0x59c073b9d0b0_0, 0;
+    %load/vec4 v0x59c073b9e190_0;
+    %assign/vec4 v0x59c073b9d3f0_0, 0;
+    %load/vec4 v0x59c073b9c070_0;
+    %assign/vec4 v0x59c073b9d190_0, 0;
+    %load/vec4 v0x59c073b9dff0_0;
+    %assign/vec4 v0x59c073b9df10_0, 0;
+T_28.1 ;
+    %jmp T_28;
+    .thread T_28;
+    .scope S_0x59c073b3cec0;
+T_29 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9f410_0, 0, 1;
+    %end;
+    .thread T_29;
+    .scope S_0x59c073b3cec0;
+T_30 ;
+    %delay 5000, 0;
+    %load/vec4 v0x59c073b9f410_0;
+    %inv;
+    %store/vec4 v0x59c073b9f410_0, 0, 1;
+    %jmp T_30;
+    .thread T_30;
+    .scope S_0x59c073b3cec0;
+T_31 ;
+    %vpi_call 2 248 "$dumpfile", "tb_gpio.vcd" {0 0 0};
+    %vpi_call 2 249 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x59c073b3cec0 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9fce0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0200_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ba0340_0, 0, 16;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %delay 120000, 0;
+    %vpi_call 2 267 "$display", "TESTCASE 1: Reset State" {0 0 0};
+    %fork TD_tb_gpio.do_reset, S_0x59c073b96000;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29299, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412261, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1633974623, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1768189029, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073ba0020_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7500660, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600939364, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601202542, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29299, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952407918, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29299, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952408688, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7500660, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600746097, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600941943, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29299, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412260, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1598833988, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 114, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1937006450, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1683968855, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29299, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412260, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1598182478, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7500660, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332319, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1112821343, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1162102597, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 114, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1937006450, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1683964500, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1314867525, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7500660, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332319, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1397049183, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1145132097, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7500660, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332319, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1397049183, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1129599564, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 285 "$display", "TESTCASE 2 (T22-1): Bus Protocol & Unmapped/RO Safety" {0 0 0};
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886745193, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869968223, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2003984242, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700881529, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073ba0020_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7565429, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919512437, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1935636338, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600743278, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869768036, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 57005, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32782, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 51966, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 36864, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 4660, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7499615, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1937203061, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852008545, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852269924, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919901538, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953390453, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852008545, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852269924, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32782, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 117, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852662128, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1885693023, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 942682181, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332272, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 36864, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 117, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852662128, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1885693023, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 959459376, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332272, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 33022, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 24589, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 33022, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1412575789, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828339311, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1752134516, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332272, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 307 "$display", "TESTCASE 3 (T22-1): LED Register & Odd-Address Byte Enables" {0 0 0};
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 42330, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818584159, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1718971500, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601202542, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 42330, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7103844, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600550252, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818194532, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 42330, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 4626, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818584159, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798641, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601202542, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 42258, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32769, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 13364, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818584159, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798896, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601202542, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 13330, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %load/vec4 v0x59c073b9f250_0;
+    %cmpi/ne 0, 0, 32;
+    %jmp/0xz  T_31.0, 6;
+    %vpi_call 2 320 "$display", "FAIL [T22-6] bus_checker.error_count=%0d before negative test @%0t", v0x59c073b9f250_0, $time {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_31.0 ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073b9fce0_0, 0, 1;
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 39321, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073b9fce0_0, 0, 1;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 108, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701076834, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1697656927, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852796784, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 13330, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32769, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 30840, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7103844, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601135716, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600218212, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1918859122, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 30738, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32769, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7103844, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601135716, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600218212, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1918857828, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 30738, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 334 "$display", "TESTCASE 4 (T22-2): Switch 2-FF Synchronizer" {0 0 0};
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x59c073ba0340_0, 0, 16;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2002727267, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2036555635, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953066092, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601137764, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7567199, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 845379939, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601532004, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1635018084, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32771, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29559, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601135716, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600218212, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1918857828, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 4951, 0, 16;
+    %store/vec4 v0x59c073ba0340_0, 0, 16;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29559, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601466215, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1735157087, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828602723, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 48879, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 29559, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601466215, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1735157087, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 845379939, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 4951, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 353 "$display", "TESTCASE 5 (T22-3): Button Debouncer" {0 0 0};
+    %fork TD_tb_gpio.do_reset, S_0x59c073b96000;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 31, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 3, 0, 32;
+T_31.2 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.3, 5;
+    %jmp/1 T_31.3, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.2;
+T_31.3 ;
+    %pop/vec4 1;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 7, 0, 32;
+T_31.4 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.5, 5;
+    %jmp/1 T_31.5, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.4;
+T_31.5 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600613481, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952671839, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919248997, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1668572516, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601593708, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651797599, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1735158132, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1667784562, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701471587, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952801887, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701078885, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 2, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 5, 0, 32;
+T_31.6 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.7, 5;
+    %jmp/1 T_31.7, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.6;
+T_31.7 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828337775, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412261, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1633974623, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 895711587, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828335205, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651471726, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1667589215, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 912488803, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 2, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 25204, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1848729445, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1684497759, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818326115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1751475295, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 929266019, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 2, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 23, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 8, 0, 32;
+T_31.8 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.9, 5;
+    %jmp/1 T_31.9, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.8;
+T_31.9 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 25204, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1851748964, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600285044, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811561573, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1633973087, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2053468783, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 22, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 98, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953390437, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1684497779, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1597267762, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1597071152, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 23, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 7967, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 8, 0, 32;
+T_31.10 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.11, 5;
+    %jmp/1 T_31.11, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.10;
+T_31.11 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 32772, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601332588, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700885349, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1683973218, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600545132, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818848871, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601072991, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701078885, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 390 "$display", "TESTCASE 6 (T22-4): Edge Detection, W1C & Simultaneous Race" {0 0 0};
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 20, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 8, 0, 32;
+T_31.12 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.13, 5;
+    %jmp/1 T_31.13, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.12;
+T_31.13 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828596073, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852404841, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1634492261, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1684497779, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 20, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32775, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32775, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828596066, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1697722463, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852792675, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818583410, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 20, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 1028, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828596080, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1634890857, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1634492259, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818583410, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 16, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 4112, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 30513, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1667196533, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1819041635, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1818583410, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 8, 0, 32;
+T_31.14 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.15, 5;
+    %jmp/1 T_31.15, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.14;
+T_31.15 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 8, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 6, 0, 32;
+T_31.16 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.17, 5;
+    %jmp/1 T_31.17, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.16;
+T_31.17 ;
+    %pop/vec4 1;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9eea0_0, 0, 16;
+    %pushi/vec4 2056, 0, 16;
+    %store/vec4 v0x59c073ba03e0_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073b9f090_0, 0, 2;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba0110_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ba04d0_0, 0, 1;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073b9e9e0_0, 0, 16;
+    %fork TD_tb_gpio.peek_reg, S_0x59c073b9e850;
+    %join;
+    %load/vec4 v0x59c073b9eae0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 7811427, 0, 32; draw_string_vec4
+    %pushi/vec4 1601399149, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970041953, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852141429, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1935631716, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1734696816, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1919251301, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920361828, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 8, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 422 "$display", "TESTCASE 7 (T22-4): Interrupt Enable & IRQ" {0 0 0};
+    %fork TD_tb_gpio.do_reset, S_0x59c073b96000;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 10, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 8, 0, 32;
+T_31.18 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.19, 5;
+    %jmp/1 T_31.19, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.18;
+T_31.19 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6910577, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601003891, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1801806943, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2003330414, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600742704, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32777, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6452334, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600742751, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798896, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600743278, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869768036, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 105, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920032627, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953066092, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600941943, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 1028, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 105, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920032629, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852662132, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1667786084, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600285044, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 2570, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 98, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953390441, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700754020, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650549611, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 10, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 105, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920032609, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936942450, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952801887, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651471464, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 514, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 105, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920032624, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701999465, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1937011551, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651078195, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 2056, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6910577, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600351333, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1634887012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %vpi_call 2 447 "$display", "TESTCASE 8 (T22-1): SEG_DATA & SEG_CTRL Registers" {0 0 0};
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 4660, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701273444, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1635017055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1718971500, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 4660, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 43947, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701273444, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1635017055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798641, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 4779, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32779, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 52685, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701273444, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1635017055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1868850271, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798896, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 52651, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 42405, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32781, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 23130, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 115, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701273443, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953655903, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1868850271, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1650798896, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 23205, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 461 "$display", "TESTCASE 9 (T22-5): 7-Segment Multiplexing, Anodes, DP & EN" {0 0 0};
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 64080, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 1281, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %fork TD_tb_gpio.sync_to_digit0, S_0x59c073b9ebc0;
+    %join;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+T_31.20 ;
+    %load/vec4 v0x59c073b9f500_0;
+    %cmpi/s 4, 0, 32;
+    %jmp/0xz T_31.21, 5;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811557230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 14, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 28021, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2019517488, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601398119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811558000, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9f500_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+    %jmp T_31.20;
+T_31.21 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+T_31.22 ;
+    %load/vec4 v0x59c073b9f500_0;
+    %cmpi/s 4, 0, 32;
+    %jmp/0xz T_31.23, 5;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828334446, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 13, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 28021, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2019517489, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601398119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 828335216, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9f500_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+    %jmp T_31.22;
+T_31.23 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+T_31.24 ;
+    %load/vec4 v0x59c073b9f500_0;
+    %cmpi/s 4, 0, 32;
+    %jmp/0xz T_31.25, 5;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 845111662, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 11, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 28021, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2019517490, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601398119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 845112432, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9f500_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+    %jmp T_31.24;
+T_31.25 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+T_31.26 ;
+    %load/vec4 v0x59c073b9f500_0;
+    %cmpi/s 4, 0, 32;
+    %jmp/0xz T_31.27, 5;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 861888878, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 28021, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2019517491, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601398119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 109, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1970823012, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 861889648, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %load/vec4 v0x59c073b9f500_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f500_0, 0, 32;
+    %jmp T_31.26;
+T_31.27 ;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 28021, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 2019522418, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1634754404, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811557230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 14, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %fork TD_tb_gpio.sync_to_digit0, S_0x59c073b9ebc0;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 161, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6450273, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852530532, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811560814, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 14, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 3, 0, 32;
+T_31.28 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.29, 5;
+    %jmp/1 T_31.29, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.28;
+T_31.29 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651269998, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1801413681, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 4, 0, 32;
+T_31.30 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.31, 5;
+    %jmp/1 T_31.31, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.30;
+T_31.31 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6450273, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852530532, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 845115246, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 11, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 4, 0, 32;
+T_31.32 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.33, 5;
+    %jmp/1 T_31.33, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.32;
+T_31.33 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651269998, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1801413683, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 25966, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811557230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 6647344, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601398119, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %pushi/vec4 127, 0, 7;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 25966, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 811558000, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601136230, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %vpi_call 2 515 "$display", "TESTCASE 10 (T22-5): Exhaustive Hex Decoder (0x0 - 0xF)" {0 0 0};
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 1, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x59c073b9f7d0_0, 0, 32;
+T_31.34 ;
+    %load/vec4 v0x59c073b9f7d0_0;
+    %cmpi/s 4, 0, 32;
+    %jmp/0xz T_31.35, 5;
+    %load/vec4 v0x59c073b9f7d0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/u;
+    %jmp/1 T_31.36, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 32;
+    %cmp/u;
+    %jmp/1 T_31.37, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 32;
+    %cmp/u;
+    %jmp/1 T_31.38, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 32;
+    %cmp/u;
+    %jmp/1 T_31.39, 6;
+    %jmp T_31.40;
+T_31.36 ;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 12816, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x59c073b9f980_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0x59c073b9fa40_0, 0, 4;
+    %pushi/vec4 2, 0, 4;
+    %store/vec4 v0x59c073b9fb20_0, 0, 4;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v0x59c073b9fc00_0, 0, 4;
+    %jmp T_31.40;
+T_31.37 ;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 30292, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 4, 0, 4;
+    %store/vec4 v0x59c073b9f980_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x59c073b9fa40_0, 0, 4;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v0x59c073b9fb20_0, 0, 4;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0x59c073b9fc00_0, 0, 4;
+    %jmp T_31.40;
+T_31.38 ;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 47768, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0x59c073b9f980_0, 0, 4;
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v0x59c073b9fa40_0, 0, 4;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x59c073b9fb20_0, 0, 4;
+    %pushi/vec4 11, 0, 4;
+    %store/vec4 v0x59c073b9fc00_0, 0, 4;
+    %jmp T_31.40;
+T_31.39 ;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 65244, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 12, 0, 4;
+    %store/vec4 v0x59c073b9f980_0, 0, 4;
+    %pushi/vec4 13, 0, 4;
+    %store/vec4 v0x59c073b9fa40_0, 0, 4;
+    %pushi/vec4 14, 0, 4;
+    %store/vec4 v0x59c073b9fb20_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b9fc00_0, 0, 4;
+    %jmp T_31.40;
+T_31.40 ;
+    %pop/vec4 1;
+    %fork TD_tb_gpio.sync_to_digit0, S_0x59c073b9ebc0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 104, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1702387566, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1768055404, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700750384, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %load/vec4 v0x59c073b9f980_0;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 4, 0, 32;
+T_31.41 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.42, 5;
+    %jmp/1 T_31.42, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.41;
+T_31.42 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 104, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1702387566, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1768055404, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700750385, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %load/vec4 v0x59c073b9fa40_0;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 4, 0, 32;
+T_31.43 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.44, 5;
+    %jmp/1 T_31.44, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.43;
+T_31.44 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 104, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1702387566, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1768055404, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700750386, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %load/vec4 v0x59c073b9fb20_0;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %pushi/vec4 4, 0, 32;
+T_31.45 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.46, 5;
+    %jmp/1 T_31.46, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.45;
+T_31.46 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 104, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1702387566, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1768055404, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1700750387, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95f10_0, 0, 256;
+    %load/vec4 v0x59c073ba02a0_0;
+    %store/vec4 v0x59c073b95e30_0, 0, 7;
+    %load/vec4 v0x59c073b9fc00_0;
+    %store/vec4 v0x59c073b9b690_0, 0, 4;
+    %callf/vec4 TD_tb_gpio.expected_seg, S_0x59c073b9b400;
+    %store/vec4 v0x59c073b95d30_0, 0, 7;
+    %fork TD_tb_gpio.check7, S_0x59c073b95b50;
+    %join;
+    %load/vec4 v0x59c073b9f7d0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f7d0_0, 0, 32;
+    %jmp T_31.34;
+T_31.35 ;
+    %vpi_call 2 536 "$display", "TESTCASE 11: Mid-Operation Reset Recovery" {0 0 0};
+    %pushi/vec4 32768, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073aee650_0, 0, 16;
+    %pushi/vec4 7967, 0, 16;
+    %store/vec4 v0x59c073ae7010_0, 0, 16;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x59c073aee870_0, 0, 2;
+    %fork TD_tb_gpio.bus_write, S_0x59c073b94c50;
+    %join;
+    %wait E_0x59c073a8c4d0;
+    %pushi/vec4 31, 0, 5;
+    %store/vec4 v0x59c073b9f1b0_0, 0, 5;
+    %pushi/vec4 65535, 0, 16;
+    %store/vec4 v0x59c073ba0340_0, 0, 16;
+    %pushi/vec4 8, 0, 32;
+T_31.47 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_31.48, 5;
+    %jmp/1 T_31.48, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x59c073a71700;
+    %jmp T_31.47;
+T_31.48 ;
+    %pop/vec4 1;
+    %delay 1000, 0;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886545247, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920169055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1769107807, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1751738216, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %fork TD_tb_gpio.do_reset, S_0x59c073b96000;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886352244, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601336180, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600939364, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9f890_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7368563, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412275, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952407918, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95a90_0, 0, 256;
+    %load/vec4 v0x59c073b9efd0_0;
+    %store/vec4 v0x59c073b959b0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x59c073b958b0_0, 0, 4;
+    %fork TD_tb_gpio.check4, S_0x59c073b95680;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7368563, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412275, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952408688, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f5a0_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886352244, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1601336180, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1600746097, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95110_0, 0, 256;
+    %load/vec4 v0x59c073b9f700_0;
+    %store/vec4 v0x59c073b78230_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x59c073ae8a70_0, 0, 1;
+    %fork TD_tb_gpio.check1, S_0x59c073b94ef0;
+    %join;
+    %pushi/vec4 32770, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7368563, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412275, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412535, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32774, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 112, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869837407, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920169055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1651797599, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701078885, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32776, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 7368563, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952412275, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1952408180, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1851746661, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32778, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 112, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869837407, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920169055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936025439, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1684108385, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %pushi/vec4 32780, 0, 16;
+    %store/vec4 v0x59c073af2400_0, 0, 16;
+    %fork TD_tb_gpio.bus_read, S_0x59c073b00800;
+    %join;
+    %load/vec4 v0x59c073ae89d0_0;
+    %store/vec4 v0x59c073b9fe80_0, 0, 16;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 112, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869837407, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1920169055, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1936025439, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1668575852, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x59c073b95590_0, 0, 256;
+    %load/vec4 v0x59c073b9fe80_0;
+    %store/vec4 v0x59c073b954b0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0x59c073b953b0_0, 0, 16;
+    %fork TD_tb_gpio.check16, S_0x59c073b951d0;
+    %join;
+    %vpi_call 2 555 "$display", "TESTCASE 12 (T22-6): Bus Protocol Checker" {0 0 0};
+    %wait E_0x59c073a71700;
+    %delay 1000, 0;
+    %fork TD_tb_gpio.gpio_bus_checker.report, S_0x59c073b9bca0;
+    %join;
+    %load/vec4 v0x59c073b9f250_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_31.49, 6;
+    %load/vec4 v0x59c073b9fda0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9fda0_0, 0, 32;
+    %jmp T_31.50;
+T_31.49 ;
+    %vpi_call 2 561 "$display", "FAIL [T22-6] bus_checker.error_count=%0d (expected 0)", v0x59c073b9f250_0 {0 0 0};
+    %load/vec4 v0x59c073b9f640_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x59c073b9f640_0, 0, 32;
+T_31.50 ;
+    %load/vec4 v0x59c073b9f640_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_31.51, 4;
+    %vpi_call 2 566 "$display", "PASS" {0 0 0};
+    %jmp T_31.52;
+T_31.51 ;
+    %vpi_call 2 568 "$display", "FAIL: %0d errors", v0x59c073b9f640_0 {0 0 0};
+T_31.52 ;
+    %vpi_call 2 569 "$finish" {0 0 0};
+    %end;
+    .thread T_31;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "tb_gpio.v";
+    "gpio.v";
+    "bus_checker.v";
