@@ -231,11 +231,11 @@ memory-mapped-gpio-peripheral/
 ├── constraint.sdc
 ├── config.json
 |
-│   ├── tb_pass_ss.png
-│   ├── post_synth_functional_diagram.png
-│   ├── post_synth_timing_diagram.png
-│   ├── layout.png
-│   └── FPGA implementation screenshots
+├── tb_pass_ss.png
+├── post_synth_functional_diagram.png
+├── post_synth_timing_diagram.png
+├── layout.png
+└── FPGA implementation screenshots
 │
 ├── runs/
 │   └── OpenLane implementation results
